@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sabores de Narino restaurant order queue dashboard" />
+    <title>Sabores de Narino | Order Queue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="hero-overrides.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Sabores de Narino home">
+          <span class="brand-mark">SN<span>.</span></span>
+          <span class="brand-copy"><strong>Sabores</strong><small>de Narino</small></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+          <a class="active" href="#queue">Live queue</a>
+          <a href="#history">Archive <span id="nav-history-count">0</span></a>
+          <a href="#fifo">How it works</a>
+        </nav>
+        <div class="system-status"><span class="status-dot"></span> System active</div>
+      </header>
+
+      <main id="top">
+        <section class="hero-section">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="eyebrow-line"></span> Kitchen operations / 01</p>
+              <h1>Order flow<br /><em>with purpose.</em></h1>
+              <p class="hero-description">A clear, human way to keep every taste of Narino moving from the first ticket to the table.</p>
+              <button class="primary-button" id="open-order-button"><span>＋</span> New order</button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+              <div class="art-label">KITCHEN<br />07:42 PM</div>
+              <div class="art-plate"><span>✦</span></div>
+              <div class="art-caption">LOCAL FLAVORS<br /><strong>MADE IN LINE</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Order statistics">
+          <article class="stat-card accent-card"><div class="stat-top"><span>01 / Waiting</span><span class="stat-icon">↘</span></div><strong id="stat-queue">0</strong><p>Orders in queue</p></article>
+          <article class="stat-card"><div class="stat-top"><span>02 / Kitchen</span><span class="stat-icon">◌</span></div><strong id="stat-preparing">0</strong><p>In preparation</p></article>
+          <article class="stat-card"><div class="stat-top"><span>03 / Complete</span><span class="stat-icon">✓</span></div><strong id="stat-delivered">0</strong><p>Orders delivered</p></article>
+          <article class="stat-card"><div class="stat-top"><span>04 / Revenue</span><span class="stat-icon">$</span></div><strong id="stat-sales">$0</strong><p>Today's sales</p></article>
+        </section>
+
+        <section class="content-section" id="queue">
+          <div class="section-heading"><div><p class="eyebrow">Queue management / 02</p><h2>The live queue <span>FIFO</span></h2></div><button class="outline-button" id="serve-button">Serve next <span>→</span></button></div>
+          <div class="queue-layout">
+            <div class="queue-board"><div class="queue-direction"><span>FRONT / FIRST OUT</span><span class="direction-line"></span><span>REAR / LAST IN</span></div><div id="queue-list" class="queue-list"></div></div>
+            <aside class="next-panel"><p class="eyebrow">Up next</p><div id="next-order-card"></div><div class="next-rule"></div><p class="mono-note">The first order registered is always the first order served.</p></aside>
+          </div>
+        </section>
+
+        <section class="fifo-section" id="fifo"><div class="fifo-intro"><p class="eyebrow">The principle / 03</p><h2>First in.<br /><em>First out.</em></h2><p>A queue keeps the kitchen fair and predictable. Orders join at the rear and leave from the front.</p></div><div class="fifo-diagram"><div class="diagram-label">ENQUEUE <span>add to rear</span></div><div class="diagram-track"><div class="diagram-node">#001</div><div class="diagram-node">#002</div><div class="diagram-node">#003</div><div class="diagram-node">#004</div></div><div class="diagram-label right">DEQUEUE <span>remove from front</span></div><div class="fifo-arrow">←</div></div></section>
+
+        <section class="content-section history-section" id="history"><div class="section-heading"><div><p class="eyebrow">Completed tickets / 04</p><h2>Order archive</h2></div><div class="filter-group" role="group" aria-label="Filter order history"><button class="filter-button active" data-filter="all">All</button><button class="filter-button" data-filter="delivered">Delivered</button><button class="filter-button" data-filter="cancelled">Cancelled</button></div></div><div class="history-table"><div class="table-head"><span>Ticket</span><span>Customer</span><span>Order</span><span>Total</span><span>Status</span></div><div id="history-list"></div></div></section>
+      </main>
+      <footer><span>© 2026 SABORES DE NARINO</span><span>QUEUE SYSTEM / TS-POO-01</span><span>BUILT FOR THE NEXT TABLE</span></footer>
+    </div>
+
+    <dialog id="order-dialog" class="order-dialog"><form method="dialog" id="order-form"><div class="modal-head"><div><p class="eyebrow">New ticket / 05</p><h2>Create an order</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Close dialog">×</button></div><label>Customer<select id="customer-select" required></select></label><div class="new-customer-row"><input id="new-customer" type="text" placeholder="Or enter a new customer name" /><button type="button" class="mini-button" id="add-customer">Add</button></div><fieldset><legend>Select dishes</legend><div id="product-options" class="product-options"></div></fieldset><div class="order-total"><span>Total</span><strong id="modal-total">$0</strong></div><button class="primary-button modal-submit" type="submit">Add to queue <span>→</span></button></form></dialog>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script type="module" src="main.ts"></script>
+  </body>
+</html>
